@@ -1,0 +1,260 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex | Sport Shopping Store</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" 
+    rel="stylesheet"
+  >
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+  <!-- FontAwesome Icons -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="logo">
+        <img src="{% static 'images/cart-icon.png' %}" alt="Store Icon"> 
+        <span>APEX</span>
+      </div>
+
+      <ul class="nav-links">
+        <li>
+          <button class="close-icon" id="close-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </li>
+        <li><a href="#" class="active"><i class="fas fa-house"></i> HOME</a></li>
+        <li><a href="#"><i class="fas fa-person"></i> MEN</a></li>
+        <li><a href="#"><i class="fas fa-person-dress"></i> WOMEN</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> Need Assistance?</a></li>
+        
+        <div class="login-item-mobile">
+          <a href="#" class="login-btn">LOGIN</a>
+        </div>
+      </ul>
+
+
+      <button class="hamburger" id="hamburger-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Hero Section -->
+  <div class="container">
+    <main class="hero">
+      <div class="hero-text">
+        <h1>FIND YOUR<br>PERFECT FIT</h1>
+        <p>Your peak style starts here. Discover our premium shoe collection built for performance, precision, and confidence.</p>
+        <button class="shop-now-btn">SHOP NOW</button>
+        <p class="website-url">WWW.APEX-SPORT-WEAR.COM</p>
+      </div>
+
+      <div class="hero-image-area">
+        <div class="hero-products-showcase">
+          {% for product in featured_products %}
+            <a href="#" class="hero-product-card">
+              <div class="product-image-container">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-card-img">
+              </div>
+
+              <div class="product-info">
+                <h4>{{ product.name }}</h4>
+                <p class="product-price">{{ product.price_in_peso }}</p>
+              </div>
+            </a>
+          {% empty %}
+            <p>No featured products available at the moment.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="container-2">
+    <div class="st1">
+      <h1>DISCOVER MANY STYLES FROM DIFFERENT BRANDS</h1>
+      <div class="brands-grid">
+        <!-- Card 1 -->
+        <div class="brand-card" style="background-image: url('{% static "images/adidas-image.jpg" %}');">
+          <div class="brand-image">
+            <img src="{% static 'images/adidas-logo.png' %}" alt="Nike Logo">
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="brand-card" style="background-image: url('{% static "images/converse-image.jpg" %}');">
+          <div class="brand-image">
+            <img src="{% static 'images/converse-logo.png' %}" alt="Converse Logo">
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="brand-card" style="background-image: url('{% static "images/newbalance-image.jpg" %}');">
+          <div class="brand-image">
+            <img src="{% static 'images/newbalance-logo.png' %}" alt="Adidas Logo">
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="brand-card" style="background-image: url('{% static "images/nike-image.jpeg" %}');">
+          <div class="brand-image">
+            <img src="{% static 'images/nike-logo.png' %}" alt="Puma Logo">
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="brand-card" style="background-image: url('{% static "images/puma-image.jpg" %}');">
+          <div class="brand-image">
+            <img src="{% static 'images/puma-logo.png' %}" alt="Reebok Logo">
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="brand-card" style="background-image: url('{% static "images/vans-image.png" %}');">
+          <div class="brand-image">
+            <img src="{% static 'images/vans-logo.png' %}" alt="Under Armour Logo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h4>APEX</h4>
+          <p>Your one-stop shop for the best sports shoes. Quality, performance, and style.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <a href="#">Home</a>
+          <a href="#">Men</a>
+          <a href="#">Women</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <a href="#">Running</a>
+          <a href="#">Fitness</a>
+          <a href="#">Team Sports</a>
+          <a href="#">Outdoor</a>
+        </div>
+        <div class="footer-column">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/raiayxs/"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://github.com/raiahyxs"><i class="fab fa-github"></i></a>
+            <a href="https://www.instagram.com/raiayxs/"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; {% now "Y" %} Apex | raiahyxs. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // --- Mobile Menu Logic ---
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const closeBtn = document.getElementById('close-btn');
+      const navLinks = document.querySelector('.nav-links');
+      const overlay = document.querySelector('.overlay');
+
+      function openMenu() {
+        navLinks.classList.add('nav-active');
+        overlay.classList.add('active');
+      }
+
+      function closeMenu() {
+        navLinks.classList.remove('nav-active');
+        overlay.classList.remove('active');
+      }
+
+      if (hamburgerBtn) hamburgerBtn.addEventListener('click', openMenu);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (overlay) overlay.addEventListener('click', closeMenu);
+
+      // --- Sticky Header Logic ---
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+
+      // --- Product Slider Logic ---
+      const productCards = document.querySelectorAll('.hero-product-card');
+      let currentIndex = 0;
+      let slideInterval;
+
+      function updateSlider(focusIndex) {
+        if (productCards.length === 0) return;
+
+        const prevIndex = (focusIndex - 1 + productCards.length) % productCards.length;
+        const nextIndex = (focusIndex + 1) % productCards.length;
+
+        productCards.forEach((card, index) => {
+          card.classList.remove('active', 'prev', 'next');
+
+          if (index === focusIndex) {
+            card.classList.add('active');
+          } else if (index === prevIndex) {
+            card.classList.add('prev');
+          } else if (index === nextIndex) {
+            card.classList.add('next');
+          }
+        });
+      }
+
+      function startSlider() {
+        if (productCards.length > 1) {
+          slideInterval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % productCards.length;
+            updateSlider(currentIndex);
+          }, 3000);
+        }
+      }
+
+      function stopSlider() {
+        clearInterval(slideInterval);
+      }
+
+      if (productCards.length > 0) {
+        updateSlider(0);
+        startSlider();
+
+        const sliderContainer = document.querySelector('.hero-products-showcase');
+        if (sliderContainer) {
+          sliderContainer.addEventListener('mouseenter', stopSlider);
+          sliderContainer.addEventListener('mouseleave', startSlider);
+        }
+      }
+    });
+  </script>
+  {% if debug %}
+    <script src="http://127.0.0.1:8000/__reload__/reload.js"></script>
+  {% endif %}
+</body>
+</html>
